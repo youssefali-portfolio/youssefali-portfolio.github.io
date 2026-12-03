@@ -777,10 +777,11 @@ html[lang=ar] .stage .tag{letter-spacing:0;font-size:13px}
 /* layout of the journey: sticky mini-stage flow by default */
 .idea-grid{display:flex;flex-direction:column;gap:20px}
 .ideacol{order:1;min-width:0}
-.stagecol{order:2;min-width:0;position:sticky;top:84px;z-index:6;margin-top:34px;background:linear-gradient(160deg,rgba(31,14,76,1),rgba(24,9,62,1));border-radius:26px;padding:10px 10px 4px;border:1px solid rgba(255,255,255,.08)}
-[data-theme=light] .stagecol{background:linear-gradient(160deg,rgba(255,255,255,1),rgba(252,250,255,1));border-color:rgba(124,58,237,.16)}
-.stagecol .stage{box-shadow:none;border-color:rgba(255,255,255,.14);background:transparent}
+.stagecol{order:2;min-width:0;position:sticky;top:68px;z-index:6;margin:34px calc(50% - 50vw) 0;padding:14px 24px 8px;background:linear-gradient(180deg,#1F0E4C,#170839);border:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 22px 34px -18px rgba(8,3,24,.65)}
+[data-theme=light] .stagecol{background:linear-gradient(180deg,#FFFFFF,#FDFBFF);border-bottom-color:rgba(124,58,237,.18)}
+.stagecol .stage{box-shadow:none;border-color:rgba(255,255,255,.14);background:transparent;border-radius:18px}
 [data-theme=light] .stagecol .stage{border-color:rgba(124,58,237,.18)}
+.stagecol .note{margin-top:8px}
 .idea-grid .steps{order:3;margin-top:34px}
 .lane-l{font-size:11px}
 .steps li{min-height:24svh;align-content:center}
@@ -793,7 +794,7 @@ html[lang=ar] .stage .tag{letter-spacing:0;font-size:13px}
 .idea .sticky .wrap{width:100%}
 .idea-grid{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"say stage" "steps stage";gap:clamp(28px,3.5vw,56px);align-items:center}
 .ideacol{grid-area:say}
-.stagecol{grid-area:stage;position:static;margin-top:0;background:none;border:0;padding:0;border-radius:0}
+.stagecol{grid-area:stage;position:static;margin:0;background:none;border:0;padding:0;border-radius:0;box-shadow:none}
 .stagecol .stage{border:1px solid var(--line);background:linear-gradient(160deg,var(--card2),var(--card));aspect-ratio:1.18;max-height:64svh;--u:1;padding:6%;border-radius:28px}
 .stagecol .stage .dot{transition:none}
 .idea-grid .steps{grid-area:steps;margin-top:0;align-self:start}
@@ -816,6 +817,9 @@ section.contact{padding-top:clamp(110px,15vh,190px);padding-bottom:clamp(110px,1
 
 /* anchor jumps land below the fixed nav */
 section[id]{scroll-margin-top:84px}
+
+/* opaque fixed nav once scrolled: nothing ever shows through the header */
+.nav.scrolled{background:var(--pg)}
 </style></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
