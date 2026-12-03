@@ -286,7 +286,7 @@ h1{font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95
 .lowfx *,.lowfx *::before,.lowfx *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .lowfx .rv{opacity:1;transform:none}
 /* skip rendering offscreen sections until near viewport */
-#demo,#work,#tools,#about,#contact{content-visibility:auto;contain-intrinsic-size:auto 900px}
+#demo,#tools,#about,#contact{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* ---- stronger entrance + identity ---- */
 @keyframes navin{from{opacity:0;transform:translateY(-14px)}}
@@ -914,7 +914,81 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
 .lowfx .viz.play .vy svg .st{animation:stpop .4s cubic-bezier(.2,1.5,.4,1) forwards!important;animation-delay:calc(var(--i)*55ms)!important}
 .lowfx .viz.play .vy svg polyline{animation:sydraw 1.2s cubic-bezier(.3,.7,.2,1) forwards!important}
 @media(prefers-reduced-motion:reduce){.lowfx .viz.play .vchat .msg,.lowfx .viz.play .vflow>div,.lowfx .viz.play .vboard>div,.lowfx .viz.play .vy svg .st,.lowfx .viz.play .vy svg polyline{animation:none!important}}
-</style><meta property="og:type" content="website"><meta property="og:url" content="https://youssefali-portfolio.github.io/"><meta property="og:title" content="Youssef Ali | Digital Solutions &amp; Operations Specialist"><meta property="og:description" content="Turning business needs into practical digital solutions: workflow automation, process organization and technology integration."><meta property="og:image" content="https://youssefali-portfolio.github.io/og.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Youssef Ali | Digital Solutions &amp; Operations Specialist"><meta name="twitter:description" content="Turning business needs into practical digital solutions: workflow automation, process organization and technology integration."><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body><nav class="nav onhero" id="nav" aria-label="Main">
+
+/* ===== stage 3 SCENES: work section chassis ===== */
+.work-wrap{display:block}
+#wtrack{position:relative}
+.wscene .wnum{color:var(--acc);font-size:.42em;letter-spacing:.1em;display:block;margin-bottom:6px;font-weight:700}
+.wdots{position:absolute;top:50%;inset-inline-end:clamp(10px,2vw,28px);transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:6}
+.wdot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:11px;font-weight:700;cursor:pointer;transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease)}
+.wdot.on{background:var(--btn);border-color:var(--btn);color:#fff;transform:scale(1.12)}
+.wdot:hover{border-color:var(--acc)}
+@media(min-width:900px){
+#wtrack{height:400vh}
+#wstick{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wscene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(16px,4vw,60px);will-change:transform,opacity;opacity:0;transform:translate3d(0,6%,0) scale(.98)}
+.wscene[data-i="0"]{opacity:1;transform:none}
+.wscene .wcard{width:min(1120px,100%);max-height:92vh;overflow-y:auto;scrollbar-width:none}
+}
+@media(max-width:899px){#wstick{display:block}.wscene{margin:26px 0}.wdots{display:none!important}}
+@media(max-width:899px),(prefers-reduced-motion:reduce){#wtrack{height:auto}#wstick{position:static;height:auto;overflow:visible}.wscene{position:relative;inset:auto;opacity:1!important;transform:none!important;padding:0}}
+
+/* scene 1: chat -> sheet row writes itself */
+.vsheet{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vrow{display:flex;align-items:center;gap:10px;padding:9px 14px;font-size:13px;background:color-mix(in srgb,var(--card2) 60%,transparent);opacity:0;transform:translate3d(0,18px,0)}
+.vrow .vst{margin-inline-start:auto;color:var(--acc);font-weight:700}
+.vchk{color:#7C3AED;font-weight:800;opacity:0;transform:scale(.3)}
+.viz.play .vrow{animation:rvup .5s cubic-bezier(.2,.9,.2,1) 1s forwards}
+.viz.play .vchk{animation:pfpop .5s cubic-bezier(.2,1.8,.4,1) 1.3s forwards}
+
+/* scene 2: pipeline nodes + svg connectors draw */
+.vpipe{position:relative;padding:14px 6px}
+.vpipe svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.vpipe .lnk{stroke:#7C3AED;stroke-width:1.5;stroke-dasharray:120;stroke-dashoffset:120}
+.pnodes{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px}
+.pnode{flex:1;max-width:31%;border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;background:color-mix(in srgb,var(--card2) 72%,transparent);opacity:0;transform:scale(.6)}
+.pnode b{display:block;font-size:10px;letter-spacing:.14em;color:var(--acc);margin-bottom:4px}
+.pnode span{font-size:13px}
+.viz.play .pnode:nth-child(1){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) .1s forwards}
+.viz.play .pnode:nth-child(2){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) .7s forwards}
+.viz.play .pnode:nth-child(3){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) 1.3s forwards}
+.viz.play .lnk.l1{animation:sydraw .45s cubic-bezier(.3,.7,.2,1) .45s forwards}
+.viz.play .lnk.l2{animation:sydraw .45s cubic-bezier(.3,.7,.2,1) 1.05s forwards}
+
+/* scene 4: kanban card travels across columns */
+.vkan{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 74px}
+.kcol{border:1px dashed var(--line);border-radius:14px;min-height:110px;padding:10px;text-align:center;opacity:0;transform:translate3d(0,18px,0)}
+.kcol span{font-size:12px;font-weight:700;color:var(--mute)}
+.viz.play .kcol:nth-child(1){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .05s forwards}
+.viz.play .kcol:nth-child(2){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .25s forwards}
+.viz.play .kcol:nth-child(3){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .45s forwards}
+.kcard{position:absolute;bottom:14px;inset-inline-start:2%;width:29%;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:700;background:var(--btn);color:#fff;box-shadow:0 10px 24px rgba(124,58,237,.35);opacity:0}
+.viz.play .kcard{animation:ktravel 2.6s cubic-bezier(.3,.7,.2,1) .8s forwards}
+html[lang=ar] .viz.play .kcard{animation-name:ktravel-rtl}
+@keyframes ktravel{0%{opacity:0;transform:translateX(0) scale(.8)}10%{opacity:1;transform:translateX(0) scale(1)}38%{transform:translateX(0) scale(1)}52%{transform:translateX(118%) scale(1.05)}58%{transform:translateX(118%) scale(1)}86%{transform:translateX(118%) scale(1)}100%{opacity:1;transform:translateX(238%) scale(1)}}
+@keyframes ktravel-rtl{0%{opacity:0;transform:translateX(0) scale(.8)}10%{opacity:1;transform:translateX(0) scale(1)}38%{transform:translateX(0) scale(1)}52%{transform:translateX(-118%) scale(1.05)}58%{transform:translateX(-118%) scale(1)}86%{transform:translateX(-118%) scale(1)}100%{opacity:1;transform:translateX(-238%) scale(1)}}
+
+/* lowfx resurrection: scene content must stay alive on weak phones */
+.lowfx .viz.play .vrow{animation:rvup .5s cubic-bezier(.2,.9,.2,1) 1s forwards!important}
+.lowfx .viz.play .vchk{animation:pfpop .5s cubic-bezier(.2,1.8,.4,1) 1.3s forwards!important}
+.lowfx .viz.play .pnode:nth-child(1){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) .1s forwards!important}
+.lowfx .viz.play .pnode:nth-child(2){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) .7s forwards!important}
+.lowfx .viz.play .pnode:nth-child(3){animation:stpop .4s cubic-bezier(.2,1.5,.4,1) 1.3s forwards!important}
+.lowfx .viz.play .lnk.l1{animation:sydraw .45s cubic-bezier(.3,.7,.2,1) .45s forwards!important}
+.lowfx .viz.play .lnk.l2{animation:sydraw .45s cubic-bezier(.3,.7,.2,1) 1.05s forwards!important}
+.lowfx .viz.play .kcol:nth-child(1){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .05s forwards!important}
+.lowfx .viz.play .kcol:nth-child(2){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .25s forwards!important}
+.lowfx .viz.play .kcol:nth-child(3){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .45s forwards!important}
+.lowfx .viz.play .kcard{animation:ktravel 2.6s cubic-bezier(.3,.7,.2,1) .8s forwards!important}
+html[lang=ar] .lowfx .viz.play .kcard{animation-name:ktravel-rtl!important}
+@media(prefers-reduced-motion:reduce){.lowfx .viz.play .vrow,.lowfx .viz.play .vchk,.lowfx .viz.play .pnode,.lowfx .viz.play .lnk,.lowfx .viz.play .kcol,.lowfx .viz.play .kcard{animation:none!important}}
+/* RM final states: everything visible, card parked in last column */
+@media(prefers-reduced-motion:reduce){.vrow,.kcol{opacity:1;transform:none}.vchk{opacity:1;transform:none}.pnode{opacity:1;transform:none}.vpipe .lnk{stroke-dashoffset:0}.kcard{opacity:1;transform:translateX(238%)}html[lang=ar] .kcard{transform:translateX(-238%)}}
+
+/* scene cards must be near-opaque during crossfade: no see-through text doubling */
+.wscene .wcard{background:linear-gradient(170deg,#151126,#0E0B18)}
+[data-theme=light] .wscene .wcard{background:linear-gradient(170deg,#FFFFFF,#F4EEFF)}
+</style><meta property="og:type" content="website"><meta property="og:url" content="https://youssefali-portfolio.github.io/"><meta property="og:title" content="Youssef Ali | Digital Solutions &amp; Operations Specialist"><meta property="og:description" content="Turning business needs into practical digital solutions: workflow automation, process organization and technology integration."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Youssef Ali | Digital Solutions &amp; Operations Specialist"><meta name="twitter:description" content="Turning business needs into practical digital solutions: workflow automation, process organization and technology integration."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%230B0714'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='17'%20fill='%237C3AED'/%3E%3Ccircle%20cx='26'%20cy='26'%20r='6'%20fill='%23ffffff'/%3E%3C/svg%3E"></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
 <div class="links">
@@ -1023,9 +1097,8 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
 <div class="wrap">
 <div class="kicker"><span class="orb"></span><span data-ar="أعمالي">Work</span></div>
 <h2 class="say" id="work-h" data-ar="أربعة أشياء بنيتها، <em>وما يمكنني قوله عنها بأمانة.</em>">Four things I built, and <em>what I can honestly say about each.</em></h2>
-<div class="work-wrap rv">
-<div class="tabs" id="tabs" role="tablist"></div>
-<div class="panel" id="panel" aria-live="polite"></div>
+<div class="work-wrap">
+<div class="wtrack" id="wtrack"><div class="wstick" id="wstick"><div id="wscenes"></div><div class="wdots" id="wdots"></div></div></div>
 </div>
 </div>
 </section>
@@ -1167,7 +1240,7 @@ var lead=$("#lead");if(lead)lead.classList.add("rv");
 function setLang(l,save){var ar=l==="ar";d.lang=ar?"ar":"en";d.dir=ar?"rtl":"ltr";
  els.forEach(function(e){e.innerHTML=e.getAttribute(ar?"data-ar":"data-en")});
  document.title=TITLE[ar?"ar":"en"];var m=$('meta[name="description"]');if(m)m.content=DESC[ar?"ar":"en"];
- splitSays();buildPicks();renderDemo(curPick);buildTabs();showProj(curProj,true);buildTools();buildGroups();
+ splitSays();buildPicks();renderDemo(curPick);buildScenes();buildTools();buildGroups();
  setTimeout(function(){cacheSecs();Dt();pfTick()},60);
  if(save){try{localStorage.setItem("ya-lang",l)}catch(e){}}}
 $("#lang").addEventListener("click",function(){setLang(isAr()?"en":"ar",true)});
@@ -1190,6 +1263,7 @@ function cacheSecs(){var y=window.scrollY;heroH=$("#top").offsetHeight;secCache=
  var ie=document.getElementById("idea");ideaC=ie?(function(){var r2=ie.getBoundingClientRect();return{top:r2.top+y,bot:r2.bottom+y}})():null;
 }
 cacheSecs();addEventListener("resize",cacheSecs);setTimeout(cacheSecs,2500);
+var csRT=null;addEventListener("scroll",function(){if(csRT)return;csRT=setTimeout(function(){csRT=null;cacheSecs()},260)},{passive:true});
 var navInd=null;
 function moveInd(){var links=$(".links");if(!links)return;if(!navInd){navInd=document.createElement("span");navInd.className="ind";links.appendChild(navInd)}
  var a=links.querySelector("a.act");
@@ -1277,23 +1351,53 @@ var PJ=[
  sol:{en:"A concept for organizing operational tasks, tracking work and improving process coordination.",ar:"تصور لتنظيم المهام التشغيلية وتتبع العمل وتحسين تنسيق الإجراءات."},
  role:{en:"Designed the whole concept independently.",ar:"صمّمتُ التصور بالكامل بشكل مستقل."},
  tech:["n8n","Workflow automation"],res:{en:"Results: none. This is a pilot, not a deployed system.",ar:"النتائج: لا توجد. هذا مشروع تجريبي وليس نظامًا مُشغَّلًا."},viz:"board"}];
-var TECHT={"Workflow design":"تصميم مسارات العمل","Automation":"الأتمتة","Workflow automation":"أتمتة مسارات العمل","AI tools":"أدوات الذكاء الاصطناعي"};var curProj=0,tabsEl=$("#tabs"),panel=$("#panel");
-function buildTabs(){tabsEl.innerHTML="";PJ.forEach(function(p,i){var b=document.createElement("button");b.className="tab"+(i===curProj?" on":"");b.setAttribute("role","tab");b.innerHTML='<span class="n">'+p.n+'</span><b>'+T(p.name.en,p.name.ar)+'</b><small>'+T(p.nav.en,p.nav.ar)+'</small>';b.addEventListener("click",function(){showProj(i)});tabsEl.appendChild(b)})}
-function viz(k){
- if(k==="limona")return '<div class="vchat"><div class="msg cu">'+T("Can I change my order?","ممكن أعدّل طلبي؟")+'</div><div class="msg" style="opacity:1;transform:none;align-self:center;padding:2px 0"><span class="chip">'+T("AI intent: modify order","نية الذكاء الاصطناعي: تعديل طلب")+'</span></div><div class="msg bot">'+T("Done. Your order is updated.","تمام، تم تعديل طلبك.")+'</div></div><div class="vcap">'+T("Illustration of the Limona Cafe system, not live data. Try the full version above.","توضيحي: كيف يعمل نظام ليمونة كافيه، وليس بيانات حية. جرّب النسخة الكاملة بالأعلى.")+'</div>';
- if(k==="life")return '<div class="vflow"><div>'+T("Customer contact","تواصل العميل")+'</div><div>'+T("Order","الطلب")+'</div><div>'+T("Processing","المعالجة")+'</div><div>'+T("Completion","اكتمال الطلب")+'</div></div><div class="vcap">'+T("Illustration of the order lifecycle","توضيحي: دورة الطلب")+'</div>';
+var TECHT={"Workflow design":"تصميم مسارات العمل","Automation":"الأتمتة","Workflow automation":"أتمتة مسارات العمل","AI tools":"أدوات الذكاء الاصطناعي"};
+var wtrackEl=$("#wtrack"),wscenesEl=$("#wscenes"),wdotsEl=$("#wdots"),wScenes=[],wDots=[],playedScenes={};
+function sceneViz(k){
+ if(k==="limona")return '<div class="vchat"><div class="msg cu">'+T("Can I change my order?","ممكن أعدّل طلبي؟")+'</div><div class="msg" style="opacity:1;transform:none;align-self:center;padding:2px 0"><span class="chip">'+T("AI intent: modify order","نية الذكاء الاصطناعي: تعديل طلب")+'</span></div><div class="msg bot">'+T("Done. Your order is updated.","تمام، تم تعديل طلبك.")+'</div></div><div class="vsheet"><div class="vrow"><span class="vchk">\u2713</span><span>#1042</span><span>'+T("row written to the sheet","سطر اتكتب في الشيت")+'</span><span class="vst">'+T("Modified","معدَّل")+'</span></div></div><div class="vcap">'+T("Illustration of the Limona Cafe system, not live data. Try the full version above.","توضيحي: كيف يعمل نظام ليمونة كافيه، وليس بيانات حية. جرّب النسخة الكاملة بالأعلى.")+'</div>';
+ if(k==="life")return '<div class="vpipe"><svg viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true"><line class="lnk l1" x1="86" y1="32" x2="180" y2="30"/><line class="lnk l2" x1="220" y1="30" x2="314" y2="32"/></svg><div class="pnodes"><div class="pnode"><b>IN</b><span>'+T("Customer contact","تواصل العميل")+'</span></div><div class="pnode"><b>LOGIC</b><span>'+T("n8n workflow","مسار n8n")+'</span></div><div class="pnode"><b>OUT</b><span>'+T("Organized sheet","شيت منظم")+'</span></div></div></div><div class="vcap">'+T("Illustration of the order lifecycle","توضيحي: دورة الطلب")+'</div>';
  if(k==="yedux"){var pts=[],c='';for(var i=0;i<17;i++){var x=14+i*(372/16),y=60+Math.sin(i*.9)*30;pts.push(x+","+y);c+='<circle class="st l" style="--i:'+i+'" cx="'+x+'" cy="'+y+'" r="6"/>'}
   return '<div class="vy"><svg viewBox="0 0 400 120" aria-hidden="true"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#7C3AED" stroke-width="1.5"/>'+c+'</svg><div class="nums"><div><b data-count="17">17</b><span>'+T("stages","مرحلة")+'</span></div><div><b data-count="55">55</b><span>'+T("skills","مهارة")+'</span></div><div><b data-count="24">24</b><span>'+T("projects","مشروعًا")+'</span></div></div></div><div class="vcap">'+T("The 17 stages, drawn as a path. Illustration of the structure.","المراحل الـ17 مرسومة كمسار. توضيحي لهيكل المنصة.")+'</div>';}
- return '<div class="vboard"><div>'+T("Assign","إسناد")+'<span class="tk"></span></div><div>'+T("Track","تتبع")+'</div><div>'+T("Coordinate","تنسيق")+'</div></div><div class="vcap">'+T("Concept illustration, not a deployed system","تصور توضيحي، وليس نظامًا مُشغَّلًا")+'</div>'}
+ return '<div class="vkan"><div class="kcol"><span>'+T("Assign","إسناد")+'</span></div><div class="kcol"><span>'+T("Track","تتبع")+'</span></div><div class="kcol"><span>'+T("Coordinate","تنسيق")+'</span></div><div class="kcard">'+T("Task: workshop rewiring","مهمة: تمديدات الورشة")+'</div></div><div class="vcap">'+T("Concept illustration, not a deployed system","تصور توضيحي، وليس نظامًا مُشغَّلًا")+'</div>'}
 function animNums(scope){var bs=scope.querySelectorAll("b[data-count]");bs.forEach(function(b){var N=+b.getAttribute("data-count");if(RM){b.textContent=N;return}
  var t0=null;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);b.textContent=Math.round(N*e);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
-function playViz(){var vz=panel.querySelector(".viz");if(!vz)return;vz.classList.remove("play");void vz.offsetWidth;vz.classList.add("play");animNums(vz)}
-function showProj(i,quiet){curProj=i;var p=PJ[i];$$(".tab").forEach(function(b,j){b.classList.toggle("on",j===i)});
- panel.innerHTML='<div class="ptag">'+T(p.tag.en,p.tag.ar)+'</div><h3>'+T(p.name.en,p.name.ar)+'</h3><p class="lede">'+T(p.lede.en,p.lede.ar)+'</p><div class="viz" id="viz">'+viz(p.viz)+'</div><div class="cols"><div><h4>'+T("Problem","المشكلة")+'</h4><p>'+T(p.prob.en,p.prob.ar)+'</p></div><div><h4>'+T("Solution","الحل")+'</h4><p>'+T(p.sol.en,p.sol.ar)+'</p></div><div><h4>'+T("My contribution","دوري")+'</h4><p>'+T(p.role.en,p.role.ar)+'</p></div></div><div class="tech">'+p.tech.map(function(t){return"<span>"+(isAr()&&TECHT[t]?TECHT[t]:t)+"</span>"}).join("")+'</div><p class="res-note">'+T(p.res.en,p.res.ar)+'</p>';
- if(!quiet&&!RM){panel.classList.remove("swap");void panel.offsetWidth;panel.classList.add("swap")}if(!quiet)playViz()}
+function buildScenes(){if(!wscenesEl)return;
+ wscenesEl.innerHTML=PJ.map(function(p,i){return '<section class="wscene" data-i="'+i+'"><div class="wcard panel">'
+  +'<div class="ptag">'+T(p.tag.en,p.tag.ar)+'</div><h3><span class="wnum">'+p.n+'</span>'+T(p.name.en,p.name.ar)+'</h3><p class="lede">'+T(p.lede.en,p.lede.ar)+'</p>'
+  +'<div class="viz">'+sceneViz(p.viz)+'</div>'
+  +'<div class="cols"><div><h4>'+T("Problem","المشكلة")+'</h4><p>'+T(p.prob.en,p.prob.ar)+'</p></div><div><h4>'+T("Solution","الحل")+'</h4><p>'+T(p.sol.en,p.sol.ar)+'</p></div><div><h4>'+T("My contribution","دوري")+'</h4><p>'+T(p.role.en,p.role.ar)+'</p></div></div>'
+  +'<div class="tech">'+p.tech.map(function(t){return"<span>"+(isAr()&&TECHT[t]?TECHT[t]:t)+"</span>"}).join("")+'</div><p class="res-note">'+T(p.res.en,p.res.ar)+'</p>'
+  +'</div></section>'}).join("");
+ wdotsEl.innerHTML=PJ.map(function(p,i){return '<button class="wdot'+(i===0?" on":"")+'" data-i="'+i+'" aria-label="'+T("Project","مشروع")+' '+p.n+'"><span>'+p.n+'</span></button>'}).join("");
+ wScenes=$$(".wscene");wDots=$$(".wdot");
+ wDots.forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-i");if(wTrack!==null){window.scrollTo({top:wTrack+i*(wSpan/(PJ.length-1))+2,behavior:RM?"auto":"smooth"})}})});
+ wScenes.forEach(function(sc,i){if(playedScenes[i]){sc.classList.add("play");var vz3=sc.querySelector(".viz");if(vz3)vz3.classList.add("play");sc.querySelectorAll("b[data-count]").forEach(function(b){b.textContent=b.getAttribute("data-count")})}});
+ wActive=-1;wLastTf=[]}
+/* scroll-driven scene chassis: depth recede/rise fed by native scrollY (no lerp) */
+var wTrack=null,wSpan=1,wActive=-1,wLastTf=[];
+function wMeasure(){if(!wtrackEl)return;var r=wtrackEl.getBoundingClientRect();wTrack=r.top+window.scrollY;wSpan=Math.max(1,r.height-window.innerHeight)}
+function wActivate(i){if(wActive===i||i<0)return;wActive=i;
+ wDots.forEach(function(b,j){b.classList.toggle("on",j===i)});
+ var sc=wScenes[i];if(sc&&!playedScenes[i]){playedScenes[i]=true;sc.classList.add("play");var vz=sc.querySelector(".viz");if(vz)vz.classList.add("play");animNums(sc)}}
+function wFrame(){if(!wtrackEl||window.innerWidth<900||RM)return;
+ var y=window.scrollY;
+ wMeasure();
+ var f=Math.min(PJ.length-1,Math.max(0,(y-wTrack)/wSpan*(PJ.length-1)));
+ for(var i=0;i<wScenes.length;i++){var rel=f-i,op,ty,sc2;
+  if(rel<=-0.3){op=0;ty=6;sc2=.98}
+  else if(rel<-0.15){var t=(rel+0.3)/0.3;op=0;ty=6*(1-t);sc2=.98+.02*t}
+  else if(rel<0){var tA=(rel+0.15)/0.15;op=tA;ty=6*(-rel/0.3);sc2=.98+.02*((rel+0.3)/0.3)}
+  else if(rel<0.7){op=1;ty=0;sc2=1}
+  else if(rel<0.85){var t2=(rel-0.7)/0.15;op=1-t2;ty=-4*t2*0.5;sc2=1-.08*t2*0.5}
+  else if(rel<1){op=0;ty=-4*((rel-0.7)/0.3);sc2=1-.08*((rel-0.7)/0.3)}
+  else{op=0;ty=-4;sc2=.92}
+  var key=ty.toFixed(2)+"|"+sc2.toFixed(3)+"|"+(op<=0?0:op.toFixed(3));
+  if(wLastTf[i]!==key){wLastTf[i]=key;var el=wScenes[i];
+   el.style.opacity=op<=0?"0":op.toFixed(3);
+   el.style.transform=op<=0&&ty===6?"translate3d(0,6%,0) scale(.98)":"translate3d(0,"+ty.toFixed(2)+"%,0) scale("+sc2.toFixed(3)+")";
+   el.style.pointerEvents=op>.5?"auto":"none"}}
+ wActivate(Math.round(f))}
 
-/* stage 3: storyline plays when the project panel first enters view */
-if("IntersectionObserver" in window&&panel){var pio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){playViz();pio.disconnect()}})},{threshold:.25});pio.observe(panel)}
 /* ---------- tools ---------- */
 var TOOLS=[["n8n",[0,1,2,3]],["JavaScript",[0,2]],["APIs",[0,2]],["Google Sheets",[0]],["AI tools",[0]],["SQL",[2]],["TypeScript",[]],["React",[]],["Claude",[]],["Claude Code",[]],["Anthropic API",[]]];
 var tchips=$("#tchips"),tused=$("#tused"),tmsg=$("#tmsg"),curTool=0;
@@ -1317,6 +1421,24 @@ var Nr=function(e){e=Pe(e);return e*e*(3-2*e)};
 var Ri=function(e){return e.getBoundingClientRect().top+(window.scrollY||0)};
 var L={top:0,bottom:0,vh:0,vhMax:0,y:0,vel:0,now:0,ready:true},ka=[];
 function Qt(cb){ka.push(cb);return function(){var i=ka.indexOf(cb);if(i>-1)ka.splice(i,1)}}
+if(wtrackEl){ka.push(wFrame);addEventListener("resize",function(){wTrack=null});
+ /* content-visibility sections change height as they render: refresh cached section tops so nav highlighting and scene banding stay correct */
+if("IntersectionObserver" in window){var csT=null;var csIO=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!csT){csT=setTimeout(function(){csT=null;cacheSecs()},450)}})},{rootMargin:"200px"});
+ ["demo","work","tools","about","contact"].forEach(function(id){var e=document.getElementById(id);if(e)csIO.observe(e)})}
+
+ if("IntersectionObserver" in window){
+  var sio=new IntersectionObserver(function(en){
+   en.forEach(function(x){
+    if(!x.isIntersecting)return;
+    if(window.innerWidth>=900&&!RM)return;
+    var i=+x.target.getAttribute("data-i");
+    if(playedScenes[i])return;
+    playedScenes[i]=true;x.target.classList.add("play");var vz2=x.target.querySelector(".viz");if(vz2)vz2.classList.add("play");animNums(x.target);
+   });
+  },{threshold:.22});
+  $$(".wscene").forEach(function(sc){sio.observe(sc)});
+ }
+}
 var Sa=[];function Vn(e){Sa.push(e);return function(){var i=Sa.indexOf(e);if(i>-1)Sa.splice(i,1)}}function Dt(){Sa.forEach(function(e){e()})}
 /* perf round 3: native scroll feed (lerp engine removed) - choreography reads window.scrollY per scroll-rAF, same durations/thresholds; rAF runs only while scrolling */
 var pfT=false,pfPrev=0,pfLast=0;
@@ -1360,14 +1482,6 @@ if(hShapes.length&&!RM){hShapes.forEach(function(el){el.style.animation="none"})
   var key=(v*120).toFixed(0)+"|"+m.toFixed(2);
   if(key===lastDrift)return;lastDrift=key;
   hShapes.forEach(function(el,j){el.style.transform="translate3d("+(v*HM[j%3]).toFixed(1)+"px,0,0) skewX("+m.toFixed(2)+"deg)"})})}
-/* 17-dot scroll progress on the Y_EDUX path */
-if(panel){var vdots=null,von=-1,vlit=null;
- Kt(panel,function(u){if(!vdots||!vdots.length)vdots=$$(".vy .st");if(!vdots.length)return;
- var on=RM?17:Math.floor(Pe((u-.28)/.22)*17.999);
- if(on!==von){von=on;vdots.forEach(function(a,j){a.classList.toggle("on",j<on)})}
- var lit=u>.3&&u<.8;
- if(lit!==vlit){vlit=lit;var vy=$(".vy");if(vy)vy.classList.toggle("lit",lit)}})}
-
 /* init */
 setLang(d.lang==="ar"?"ar":"en",false);
 upd();
