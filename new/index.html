@@ -854,6 +854,18 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
  .lowfx .squig path{stroke-dashoffset:0!important}
  .lowfx .tk-stamp span{opacity:1!important;transform:rotate(-12deg)!important}
 }
+
+/* ===== perf round 3: blur cap at >=900 (same fills as approved <=899; blur stays only on nav pills .links/.tbtn) ===== */
+@media(min-width:900px){
+.ask,.steps li,.demo-box,.tab,.panel,.tused>*,footer .wrap,.cvcard,.eduband .edu>div,.composer,.cclock,.pick,.tc,.cchip,.groups>div,.two>div,.three>div,.tp,[data-theme=light] .steps li,[data-theme=light] .demo-box,[data-theme=light] .tab,[data-theme=light] .panel,[data-theme=light] .tused>*,[data-theme=light] .groups>div,[data-theme=light] .two>div,[data-theme=light] .three>div,[data-theme=light] .edu>div{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ch > .sticky > .wrap,.ch > .wrap,.acard{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(135deg,rgba(31,14,76,.92),rgba(24,9,62,.94)) padding-box,linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.12) 45%,rgba(255,255,255,.04)) border-box}
+[data-theme=light] .ch > .sticky > .wrap,[data-theme=light] .ch > .wrap,[data-theme=light] .acard{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(135deg,rgba(255,255,255,.93),rgba(252,250,255,.91)) padding-box,linear-gradient(135deg,rgba(255,255,255,.95),rgba(124,58,237,.35) 45%,rgba(124,58,237,.22)) border-box}
+.contact .wrap{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(120deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%) padding-box,linear-gradient(135deg,rgba(24,8,60,.55),rgba(24,8,60,.45)) padding-box,linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.1) 45%,rgba(255,255,255,.05)) border-box}
+.hero-grid{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(26,10,64,.62)}
+[data-theme=light] .hero-grid{background:rgba(255,255,255,.72)}
+:root{--glass1:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.18)}
+[data-theme=light]{--glass1:rgba(255,255,255,.68);--glass2:rgba(255,255,255,.82)}
+}
 </style></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
@@ -876,7 +888,7 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
 <div class="hero-text">
 <div class="eyebrow" data-ar="أخصائي حلول رقمية وعمليات">Digital Solutions &amp; Operations Specialist</div>
 <h1 data-ar="يوسف علي&lt;svg class=&quot;squig&quot; viewBox=&quot;0 0 300 20&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 12 C 30 0 50 22 80 10 S 130 0 160 12 S 220 22 250 8 S 285 6 298 12&quot;/&gt;&lt;/svg&gt;">Youssef Ali<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 30 0 50 22 80 10 S 130 0 160 12 S 220 22 250 8 S 285 6 298 12"/></svg></h1>
-<p class="lead" id="lead" aria-live="polite">Let me explain what I do the way I would to a smart friend who has never heard of automation.</p>
+<p class="lead" id="lead" aria-live="polite" data-ar="خليني أشرحلك بعمل إيه، بالطريقة اللي بحكي بيها لصاحب ذكي أول مرة يسمع عن الأتمتة.">Let me explain what I do the way I would to a smart friend who has never heard of automation.</p>
 <div class="asks">
 <a class="ask" href="#idea"><b>1</b><span data-ar="ماذا تفعل بالضبط؟">What do you actually do?</span></a>
 <a class="ask" href="#demo"><b>2</b><span data-ar="أرني ولا تحكِ لي">Show me, don't tell me</span></a>
@@ -1108,6 +1120,7 @@ function setLang(l,save){var ar=l==="ar";d.lang=ar?"ar":"en";d.dir=ar?"rtl":"ltr
  els.forEach(function(e){e.innerHTML=e.getAttribute(ar?"data-ar":"data-en")});
  document.title=TITLE[ar?"ar":"en"];var m=$('meta[name="description"]');if(m)m.content=DESC[ar?"ar":"en"];
  splitSays();buildPicks();renderDemo(curPick);buildTabs();showProj(curProj,true);buildTools();buildGroups();
+ setTimeout(function(){cacheSecs();Dt();pfTick()},60);
  if(save){try{localStorage.setItem("ya-lang",l)}catch(e){}}}
 $("#lang").addEventListener("click",function(){setLang(isAr()?"en":"ar",true)});
 var tmeta=$('meta[name="theme-color"]');
@@ -1243,35 +1256,27 @@ function buildGroups(){$("#groups").innerHTML=G.map(function(g){var l=isAr()?g[3
 var Pe=function(e,t,n){t=t||0;n=n||1;return Math.min(n,Math.max(t,e))};
 var Nr=function(e){e=Pe(e);return e*e*(3-2*e)};
 var Ri=function(e){return e.getBoundingClientRect().top+(window.scrollY||0)};
-var L={top:0,bottom:0,vh:0,vhMax:0,y:0,vel:0,now:0,ready:false},ka=[],hd=false;
+var L={top:0,bottom:0,vh:0,vhMax:0,y:0,vel:0,now:0,ready:true},ka=[];
 function Qt(cb){ka.push(cb);return function(){var i=ka.indexOf(cb);if(i>-1)ka.splice(i,1)}}
 var Sa=[];function Vn(e){Sa.push(e);return function(){var i=Sa.indexOf(e);if(i>-1)Sa.splice(i,1)}}function Dt(){Sa.forEach(function(e){e()})}
-function gd(e){if(hd)return;hd=true;var t=120,n=document.createElement("div");
- n.setAttribute("aria-hidden","true");n.style.cssText="position:absolute;left:0;top:0;width:2px;pointer-events:none;z-index:-1";e.appendChild(n);
- var r=[],io2=null,l=0;
- var o=function(){var m=Math.max(e.scrollHeight,e.offsetHeight),g=Math.ceil(m/t)+1;n.style.height=m+"px";if(g===l&&io2)return;
-  if(io2)io2.disconnect();n.textContent="";l=g;r=new Array(l).fill(0);
-  if(typeof IntersectionObserver==="undefined"){L.vh=L.vhMax=innerHeight;L.ready=true;return}
-  io2=new IntersectionObserver(function(x){for(var y of x)r[Number(y.target.dataset.i)]=y.intersectionRatio;
-   var V=-1,p=-1;for(var y2=0;y2<l;y2++)if(r[y2]>0){if(V<0)V=y2;p=y2}
-   if(V<0)return;
-   var c=(V+(1-r[V]))*t,f=(p+r[p])*t;L.top=c;L.bottom=f;L.vh=f-c;if(L.vh>L.vhMax)L.vhMax=L.vh;
-   if(!L.ready){L.ready=true;L.y=c}},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
-  var E=document.createDocumentFragment();
-  for(var x2=0;x2<l;x2++){var V2=document.createElement("div");V2.dataset.i=String(x2);V2.style.cssText="position:absolute;left:0;top:"+x2*t+"px;width:2px;height:"+t+"px;";E.appendChild(V2)}
-  n.appendChild(E);[].slice.call(n.childNodes).forEach(function(x3){io2.observe(x3)});Dt()};
- o();addEventListener("resize",o);addEventListener("load",o);
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(o);
- [300,1000,2500].forEach(function(m){setTimeout(o,m)});
- var u=performance.now(),dd=0;
- (function h(m){if(m===undefined)m=performance.now();var g=Math.min(.05,Math.max(.001,(m-u)/1e3));u=m;L.now=m;
-  L.y+=(L.top-L.y)*(1-Math.exp(-g*14));
-  var E2=(L.top-dd)/g;dd=L.top;L.vel+=(E2-L.vel)*(1-Math.exp(-g*8));
-  ka.forEach(function(x){x(g,m)});requestAnimationFrame(h)})(performance.now())}
+/* perf round 3: native scroll feed (lerp engine removed) - choreography reads window.scrollY per scroll-rAF, same durations/thresholds; rAF runs only while scrolling */
+var pfT=false,pfPrev=0,pfLast=0;
+function pfMeasure(){L.top=window.scrollY||window.pageYOffset||0;L.vh=window.innerHeight;L.bottom=L.top+L.vh;if(L.vh>L.vhMax)L.vhMax=L.vh;L.y=L.top}
+function pfFrame(m){pfT=false;if(m===undefined)m=performance.now();var g=Math.min(.05,Math.max(.001,(m-pfLast)/1e3));pfLast=m;L.now=m;
+ pfMeasure();
+ var v=(L.top-pfPrev)/g;pfPrev=L.top;L.vel+=(v-L.vel)*(1-Math.exp(-g*8));
+ ka.forEach(function(x){x(g,m)})}
+function pfTick(){if(!pfT){pfT=true;requestAnimationFrame(pfFrame)}}
+pfMeasure();pfPrev=L.top;
+addEventListener("scroll",pfTick,{passive:true});
+addEventListener("resize",function(){pfMeasure();Dt();pfTick()});
+addEventListener("load",function(){Dt();pfTick()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){Dt();pfTick()});
+[300,1000,2500].forEach(function(m){setTimeout(function(){Dt();pfTick()},m)});
+Dt();pfTick();
 function Kt(e,t){if(!e)return function(){};var n=0,r=1,i=function(){n=Ri(e);r=e.offsetHeight||1};i();Vn(i);addEventListener("resize",i);
  var o=Qt(function(){var a=L.vhMax||L.vh,u=Pe((L.y+a-n)/(r+a)),c=Pe((L.y+a*.5-n)/r);t(u,{top:n,h:r,vh:a,y:L.y,c:c})});
  return o}
-gd(document.body);
 /* demo choreography: v1 data-step thresholds (.35/.44/.53/.62) */
 if(demoBox)Kt(demoBox,function(u){var o=RM?4:u>.62?4:u>.53?3:u>.44?2:u>.35?1:0;
  if(demoBox.getAttribute("data-step")!==String(o)){demoBox.setAttribute("data-step",String(o));
