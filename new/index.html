@@ -1372,6 +1372,7 @@ function buildScenes(){if(!wscenesEl)return;
  wScenes=$$(".wscene");wDots=$$(".wdot");
  wDots.forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-i");if(wTrack!==null){window.scrollTo({top:wTrack+i*(wSpan/(PJ.length-1))+2,behavior:RM?"auto":"smooth"})}})});
  wScenes.forEach(function(sc,i){if(playedScenes[i]){sc.classList.add("play");var vz3=sc.querySelector(".viz");if(vz3)vz3.classList.add("play");sc.querySelectorAll("b[data-count]").forEach(function(b){b.textContent=b.getAttribute("data-count")})}});
+ if(typeof sio!=="undefined"&&sio){wScenes.forEach(function(sc){sio.observe(sc)})}
  wActive=-1;wLastTf=[]}
 /* scroll-driven scene chassis: depth recede/rise fed by native scrollY (no lerp) */
 var wTrack=null,wSpan=1,wActive=-1,wLastTf=[];
