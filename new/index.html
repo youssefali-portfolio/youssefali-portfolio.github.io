@@ -795,6 +795,65 @@ section[id]{scroll-margin-top:84px}
 
 /* promote drift shapes to their own layer so JS transforms stay cheap */
 .hero-grid .o3d{will-change:transform}
+
+/* ===== gen9: v1 ticket/stamp + squiggle + pulse (76ce405b37 literal artwork, aurora colors) ===== */
+/* hero squiggle: v1 .squig on .hero .l3 (pfsq 1.2s .9s cubic-bezier(.3,.7,.2,1), dash 420) */
+.h1w{position:relative;width:fit-content;max-width:100%}
+.squig{position:absolute;inset-inline:0;bottom:8px;height:clamp(10px,1.6vw,22px);width:100%;overflow:visible}
+.squig path{fill:none;stroke:#EC4899;stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:pfsq 1.2s .9s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes pfsq{to{stroke-dashoffset:0}}
+/* pulse dot: v1 pfp 1.8s infinite (color adapted) */
+.where i{box-shadow:0 0 rgba(236,72,153,.6);animation:pfp 1.8s infinite}
+@keyframes pfp{70%{box-shadow:0 0 0 12px rgba(236,72,153,0)}to{box-shadow:0 0 rgba(236,72,153,0)}}
+/* ticket: v1 .tk geometry verbatim, cream/ink -> aurora paper/violet/pink */
+.tk-stage{margin-top:clamp(30px,5vw,54px);display:flex;justify-content:center}
+.tk-w{position:relative;width:min(100%,460px);--rx:0deg;--ry:0deg;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 14px 26px rgba(11,11,20,.28))}
+.tk-in{position:relative}
+.tk-slot{position:relative;z-index:3;height:18px;background:#1E1033;border-radius:99px;margin:0 -10px -9px}
+.tk-clip{clip-path:inset(0 -40px -80px -40px);position:relative;padding-top:0}
+.tk{--zz:#F8F6FF;background:var(--zz);color:#1E1033;padding:34px clamp(20px,3vw,34px) 54px;position:relative;will-change:transform;margin:0}
+.tk:after{content:"";position:absolute;left:0;right:0;bottom:-15px;height:16px;background:linear-gradient(135deg,var(--zz) 25%,transparent 25%) -8px 0,linear-gradient(225deg,var(--zz) 25%,transparent 25%) -8px 0;background-size:16px 16px}
+.tk-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding-bottom:14px;border-bottom:3px dashed #1E1033}
+html[lang=ar] .tk-top{letter-spacing:0;font-size:15px}
+.tk-bar{width:42%;height:10px;background:repeating-linear-gradient(90deg,#1E1033 0 3px,transparent 3px 6px,#1E1033 6px 7px,transparent 7px 11px)}
+.tk-name{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.02;margin:20px 0 14px;letter-spacing:.01em;text-transform:uppercase}
+html[lang=ar] .tk-name{font-family:var(--ar);font-weight:800;line-height:1.3;letter-spacing:0;text-transform:none}
+.tk-body{font-size:17px;font-weight:600;margin:0}
+.tk-lines{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-weight:700;font-size:15px}
+.tk-lines li{display:flex;align-items:center;gap:10px}
+.tk-lines i{flex:1;border-bottom:3px dotted #1E1033;transform:translateY(4px);opacity:.6}
+.tk-lines svg{width:20px;height:20px;fill:none;stroke:#7C3AED;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.tk-win{margin:22px 0 0;font-weight:800;font-size:18px;line-height:1.45}
+.tk-win mark{background:linear-gradient(transparent 58%,#F9A8D4 58% 94%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px;color:inherit}
+.tk-code{height:46px;margin-top:26px;background:repeating-linear-gradient(90deg,#1E1033 0 2px,transparent 2px 5px,#1E1033 5px 9px,transparent 9px 11px,#1E1033 11px 12px,transparent 12px 17px)}
+.tk-stamp{position:absolute;inset-inline-end:clamp(14px,3vw,30px);bottom:22px;pointer-events:none}
+.tk-stamp span{display:inline-block;border:4px solid #EC4899;color:#EC4899;border-radius:10px;padding:5px 14px;font-size:20px;font-weight:800;letter-spacing:.1em;transform:rotate(-12deg) scale(2.4);opacity:0;background:rgba(248,246,255,.6)}
+html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
+.stamped .tk-stamp span{animation:pfst .45s cubic-bezier(.2,1.8,.45,1) forwards}
+@keyframes pfst{0%{opacity:0;transform:rotate(-12deg) scale(2.6)}60%{opacity:1}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.tk{transform:none!important}.tk-stamp span{animation:none!important;opacity:1!important;transform:rotate(-12deg)!important}.squig path{animation:none!important;stroke-dashoffset:0!important}.where i{animation:none!important}}
+
+/* v1 has no lowfx gate: the literal v1 motion stays alive on weak phones too (blur-kill stays) */
+.lowfx .rv{transition:opacity .8s ease,transform .9s cubic-bezier(.2,.9,.2,1)!important;transition-delay:var(--d,0ms)!important}
+.lowfx .sp .wi{transition:transform 1s cubic-bezier(.16,.9,.2,1)!important;transition-delay:calc(var(--i)*65ms + var(--d,0ms))!important}
+.lowfx #m1,.lowfx #m2,.lowfx #tp,.lowfx .demo-box .sheet{transition:opacity .45s,transform .55s cubic-bezier(.2,1.5,.4,1)!important}
+.lowfx .demo-box .res{transition:opacity .45s ease!important}
+.lowfx .typing i{animation:pftd 1s infinite!important}
+.lowfx .typing i:nth-child(2){animation-delay:.15s!important}
+.lowfx .typing i:nth-child(3){animation-delay:.3s!important}
+.lowfx .demo-box[data-step="4"] #m2 .ck{animation:pfpop .5s cubic-bezier(.2,1.8,.4,1)!important}
+.lowfx .squig path{animation:pfsq 1.2s .9s cubic-bezier(.3,.7,.2,1) forwards!important}
+.lowfx .where i{animation:pfp 1.8s infinite!important}
+.lowfx .stamped .tk-stamp span{animation:pfst .45s cubic-bezier(.2,1.8,.45,1) forwards!important}
+
+/* reduced motion always wins over the lowfx resurrection above */
+@media(prefers-reduced-motion:reduce){
+ .lowfx .rv,.lowfx .sp .wi,.lowfx #m1,.lowfx #m2,.lowfx #tp,.lowfx .demo-box .sheet,.lowfx .demo-box .res{transition:none!important;opacity:1!important;transform:none!important}
+ .lowfx .sp .wi{transform:none!important}
+ .lowfx .typing i,.lowfx .squig path,.lowfx .where i,.lowfx .demo-box[data-step="4"] #m2 .ck,.lowfx .stamped .tk-stamp span{animation:none!important}
+ .lowfx .squig path{stroke-dashoffset:0!important}
+ .lowfx .tk-stamp span{opacity:1!important;transform:rotate(-12deg)!important}
+}
 </style></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
@@ -816,7 +875,7 @@ section[id]{scroll-margin-top:84px}
 <div class="wrap hero-grid"><div class="o3d cube s-cubeT"></div><div class="o3d sphere s-sph"></div><div class="o3d capsule s-caps"></div>
 <div class="hero-text">
 <div class="eyebrow" data-ar="أخصائي حلول رقمية وعمليات">Digital Solutions &amp; Operations Specialist</div>
-<h1 data-ar="يوسف علي">Youssef Ali</h1>
+<div class="h1w"><h1 data-ar="يوسف علي">Youssef Ali</h1><svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 30 0 50 22 80 10 S 130 0 160 12 S 220 22 250 8 S 285 6 298 12"/></svg></div>
 <p class="lead" id="lead" aria-live="polite">Let me explain what I do the way I would to a smart friend who has never heard of automation.</p>
 <div class="asks">
 <a class="ask" href="#idea"><b>1</b><span data-ar="ماذا تفعل بالضبط؟">What do you actually do?</span></a>
@@ -872,6 +931,27 @@ section[id]{scroll-margin-top:84px}
 <table class="sheet hide" id="sheet"><thead><tr><th data-ar="الطلب">Order</th><th data-ar="الحالة">Status</th></tr></thead><tbody id="sb"></tbody></table></div></li>
 <li><span class="pn">4</span><div><b data-ar="الرد يُرسل">The reply goes out</b><span class="res" id="r4"></span></div></li>
 </ol>
+</div>
+</div>
+<div class="tk-stage">
+<div class="tk-w">
+<div class="tk-in">
+<div class="tk-slot"></div>
+<div class="tk-clip">
+<div class="tk" id="tkpaper">
+<div class="tk-top"><span data-ar="طلب #1043">Order #1043</span><span class="tk-bar"></span></div>
+<h3 class="tk-name" data-ar="قهوة مثلجة وكرواسون">Iced coffee &amp; croissant</h3>
+<p class="tk-body" data-ar="وصل الطلب، اتفهم، واتسجّل. وبعدها اتبعت الرد.">The order arrived, was understood, and was logged. Then the reply went out.</p>
+<ul class="tk-lines">
+<li><span>1x</span><span data-ar="قهوة مثلجة">Iced coffee</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg></li>
+<li><span>1x</span><span data-ar="كرواسون">Croissant</span><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5 11-11"/></svg></li>
+</ul>
+<p class="tk-win"><mark data-ar="من غير ما حد من الفريق يتدخل.">Without anyone on the team stepping in.</mark></p>
+<div class="tk-code"></div>
+<div class="tk-stamp"><span data-ar="اتنفّذ">DEPLOYED</span></div>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p class="demo-note" data-ar="توضيح لكيفية تعامل مسار ليمونة كافيه مع الرسائل. الرسائل والأرقام أمثلة كتبتُها بنفسي، وليست نظامًا حيًا ولا بيانات عملاء حقيقيين.">An illustration of how my Limona Cafe workflow handles messages. The messages and order numbers are samples I wrote. This is not the live system and not real customer data.</p>
@@ -1165,6 +1245,7 @@ var Nr=function(e){e=Pe(e);return e*e*(3-2*e)};
 var Ri=function(e){return e.getBoundingClientRect().top+(window.scrollY||0)};
 var L={top:0,bottom:0,vh:0,vhMax:0,y:0,vel:0,now:0,ready:false},ka=[],hd=false;
 function Qt(cb){ka.push(cb);return function(){var i=ka.indexOf(cb);if(i>-1)ka.splice(i,1)}}
+var Sa=[];function Vn(e){Sa.push(e);return function(){var i=Sa.indexOf(e);if(i>-1)Sa.splice(i,1)}}function Dt(){Sa.forEach(function(e){e()})}
 function gd(e){if(hd)return;hd=true;var t=120,n=document.createElement("div");
  n.setAttribute("aria-hidden","true");n.style.cssText="position:absolute;left:0;top:0;width:2px;pointer-events:none;z-index:-1";e.appendChild(n);
  var r=[],io2=null,l=0;
@@ -1178,7 +1259,7 @@ function gd(e){if(hd)return;hd=true;var t=120,n=document.createElement("div");
    if(!L.ready){L.ready=true;L.y=c}},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
   var E=document.createDocumentFragment();
   for(var x2=0;x2<l;x2++){var V2=document.createElement("div");V2.dataset.i=String(x2);V2.style.cssText="position:absolute;left:0;top:"+x2*t+"px;width:2px;height:"+t+"px;";E.appendChild(V2)}
-  n.appendChild(E);[].slice.call(n.childNodes).forEach(function(x3){io2.observe(x3)})};
+  n.appendChild(E);[].slice.call(n.childNodes).forEach(function(x3){io2.observe(x3)});Dt()};
  o();addEventListener("resize",o);addEventListener("load",o);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(o);
  [300,1000,2500].forEach(function(m){setTimeout(o,m)});
@@ -1187,7 +1268,7 @@ function gd(e){if(hd)return;hd=true;var t=120,n=document.createElement("div");
   L.y+=(L.top-L.y)*(1-Math.exp(-g*14));
   var E2=(L.top-dd)/g;dd=L.top;L.vel+=(E2-L.vel)*(1-Math.exp(-g*8));
   ka.forEach(function(x){x(g,m)});requestAnimationFrame(h)})(performance.now())}
-function Kt(e,t){if(!e)return function(){};var n=0,r=1,i=function(){n=Ri(e);r=e.offsetHeight||1};i();addEventListener("resize",i);
+function Kt(e,t){if(!e)return function(){};var n=0,r=1,i=function(){n=Ri(e);r=e.offsetHeight||1};i();Vn(i);addEventListener("resize",i);
  var o=Qt(function(){var a=L.vhMax||L.vh,u=Pe((L.y+a-n)/(r+a)),c=Pe((L.y+a*.5-n)/r);t(u,{top:n,h:r,vh:a,y:L.y,c:c})});
  return o}
 gd(document.body);
@@ -1196,6 +1277,16 @@ if(demoBox)Kt(demoBox,function(u){var o=RM?4:u>.62?4:u>.53?3:u>.44?2:u>.35?1:0;
  if(demoBox.getAttribute("data-step")!==String(o)){demoBox.setAttribute("data-step",String(o));
   lis.forEach(function(l2,j){l2.classList.toggle("lit",j<o)});
   pipe.style.setProperty("--pp",o<=1?0:o===2?.34:o===3?.67:1)}});
+/* demo ticket: v1 sm() literal port - slide Nr((h-.06)/.36), translate3d(0,(1-v)*-102%,0), stamp at v>.985, pointer tilt 7/9 */
+var tkW=$(".tk-w"),tkPaper=$("#tkpaper");
+if(tkW&&tkPaper){var tkSt=false,tkLast="";
+ Kt(tkW,function(u){var v=RM?1:Nr((u-.06)/.36);
+  var tf="translate3d(0,"+((1-v)*-102).toFixed(2)+"%,0)";
+  if(tf!==tkLast){tkLast=tf;tkPaper.style.transform=tf}
+  var m=v>.985;if(m!==tkSt){tkSt=m;tkW.classList.toggle("stamped",m)}});
+ tkW.addEventListener("pointermove",function(ev){if(ev.pointerType==="touch")return;var rc=tkW.getBoundingClientRect(),hx=(ev.clientX-rc.left)/rc.width-.5,hy=(ev.clientY-rc.top)/rc.height-.5;
+  tkW.style.setProperty("--rx",(-hy*7).toFixed(2)+"deg");tkW.style.setProperty("--ry",(hx*9).toFixed(2)+"deg")});
+ tkW.addEventListener("pointerleave",function(){tkW.style.setProperty("--rx","0deg");tkW.style.setProperty("--ry","0deg")})}
 /* hero drift: v1 .h1l params (-120/180/-70) on the floating shapes */
 var hShapes=$$(".hero-grid .o3d");
 if(hShapes.length&&!RM){hShapes.forEach(function(el){el.style.animation="none"});
