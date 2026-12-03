@@ -866,6 +866,21 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
 :root{--glass1:rgba(255,255,255,.11);--glass2:rgba(255,255,255,.18)}
 [data-theme=light]{--glass1:rgba(255,255,255,.68);--glass2:rgba(255,255,255,.82)}
 }
+
+/* ===== stage 2: black dark mode (default theme) — violet wash removed; violet stays as accents; light untouched ===== */
+:root:not([data-theme=light]){
+--pg:#07060A;--pg2:#0C0A12;
+--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);
+--glasss:rgba(0,0,0,.45);--glasss2:rgba(0,0,0,.65);
+--bodybg:radial-gradient(1000px 760px at 78% 8%,rgba(124,58,237,.16) 0%,transparent 60%),radial-gradient(880px 700px at 10% 92%,rgba(124,58,237,.10) 0%,transparent 58%),linear-gradient(158deg,#0C0A12 0%,#07060A 52%,#050408 100%);
+--glows:radial-gradient(700px 700px at 16% 10%,rgba(124,58,237,.08),transparent 65%),radial-gradient(720px 720px at 70% 92%,rgba(124,58,237,.05),transparent 65%);
+--glow:rgba(0,0,0,.5)}
+:root:not([data-theme=light]) .ch::before,:root:not([data-theme=light]) #demo::before,:root:not([data-theme=light]) #work::before,:root:not([data-theme=light]) #tools::before,:root:not([data-theme=light]) #about::before{background:none}
+:root:not([data-theme=light]) .contact::before{background:radial-gradient(600px 400px at 85% 15%,rgba(124,58,237,.15),transparent 62%)}
+:root:not([data-theme=light]) .ch>.sticky>.wrap,:root:not([data-theme=light]) .ch>.wrap,:root:not([data-theme=light]) .acard{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028)) padding-box,linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 45%,rgba(255,255,255,.03)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 60px -30px rgba(0,0,0,.7)}
+:root:not([data-theme=light]) .hero-grid{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 34px 90px -22px rgba(0,0,0,.8)}
+:root:not([data-theme=light]) .contact .wrap{background:linear-gradient(120deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,0) 42%) padding-box,linear-gradient(135deg,rgba(0,0,0,.4),rgba(0,0,0,.3)) padding-box,linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.09) 45%,rgba(255,255,255,.04)) border-box}
+:root:not([data-theme=light]) .cvcard,:root:not([data-theme=light]) .composer,:root:not([data-theme=light]) .cclock{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
 </style></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
