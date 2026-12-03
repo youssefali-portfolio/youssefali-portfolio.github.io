@@ -886,7 +886,7 @@ html[lang=ar] .tk-stamp span{letter-spacing:0;font-size:24px}
 @keyframes rvup{to{opacity:1;transform:none}}
 @keyframes stpop{to{opacity:1;transform:scale(1)}}
 .links{position:relative}
-.links .ind{position:absolute;bottom:2px;inset-inline-start:0;height:2px;width:0;border-radius:2px;background:var(--acc);transition:transform .45s cubic-bezier(.2,.9,.2,1),width .45s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.links .ind{position:absolute;bottom:2px;inset-inline-start:auto;left:0;height:2px;width:0;border-radius:2px;background:var(--acc);transition:transform .45s cubic-bezier(.2,.9,.2,1),width .45s cubic-bezier(.2,.9,.2,1);pointer-events:none}
 @media(max-width:899px){.links .ind{display:none}}
 .viz .vchat .msg,.viz .vflow>div,.viz .vboard>div{opacity:0;transform:translateY(14px)}
 .viz.play .vchat .msg{animation:rvup .45s cubic-bezier(.2,1.5,.4,1) .05s forwards}
@@ -980,7 +980,7 @@ html[lang=ar] .viz.play .kcard{animation-name:ktravel-rtl}
 .lowfx .viz.play .kcol:nth-child(2){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .25s forwards!important}
 .lowfx .viz.play .kcol:nth-child(3){animation:rvup .45s cubic-bezier(.2,.9,.2,1) .45s forwards!important}
 .lowfx .viz.play .kcard{animation:ktravel 2.6s cubic-bezier(.3,.7,.2,1) .8s forwards!important}
-html[lang=ar] .lowfx .viz.play .kcard{animation-name:ktravel-rtl!important}
+html[lang=ar].lowfx .viz.play .kcard{animation-name:ktravel-rtl!important}
 @media(prefers-reduced-motion:reduce){.lowfx .viz.play .vrow,.lowfx .viz.play .vchk,.lowfx .viz.play .pnode,.lowfx .viz.play .lnk,.lowfx .viz.play .kcol,.lowfx .viz.play .kcard{animation:none!important}}
 /* RM final states: everything visible, card parked in last column */
 @media(prefers-reduced-motion:reduce){.vrow,.kcol{opacity:1;transform:none}.vchk{opacity:1;transform:none}.pnode{opacity:1;transform:none}.vpipe .lnk{stroke-dashoffset:0}.kcard{opacity:1;transform:translateX(238%)}html[lang=ar] .kcard{transform:translateX(-238%)}}
