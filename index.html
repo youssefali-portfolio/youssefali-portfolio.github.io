@@ -709,6 +709,12 @@ html[lang=ar] .tl .when{letter-spacing:0;font-size:15px}
 .clinks a{color:rgba(255,255,255,.85);font-size:14.5px;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
 .cloc{color:rgba(255,255,255,.6);font-size:14px}
 .cvdl{justify-self:start;background:#fff!important;color:#3B1478!important;border:none!important}
+/* ===== mobile defect fixes (2026-12-03) ===== */
+body::before{inset:0}
+.hero-text{min-width:0}
+@media(max-width:1023px){.portrait{min-height:0}}
+@media(max-width:520px){h1{font-size:clamp(42px,13vw,64px)}}
+@media(max-width:380px){.nav .wrap{gap:8px}.brand{font-size:15px}.tbtn{height:34px;min-width:34px;padding:0 10px;font-size:12px}}
 /* ===== motion B: scroll thread + micro layer ===== */
 .thread{position:fixed;top:0;bottom:0;inset-inline-start:18px;width:3px;z-index:40;pointer-events:none}
 .thread-fill{position:absolute;inset:0;background:linear-gradient(#A78BFA,#F472B6);transform-origin:top;transform:scaleY(0);border-radius:99px}
@@ -1121,6 +1127,7 @@ render();}
 })();
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!matchMedia('(min-width: 900px)').matches)return;
 var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
 var th=document.createElement('div');th.className='thread';th.setAttribute('aria-hidden','true');
 th.innerHTML='<div class="thread-fill"></div><div class="thread-dot"></div>';document.body.appendChild(th);
