@@ -777,19 +777,19 @@ html[lang=ar] .stage .tag{letter-spacing:0;font-size:13px}
 /* layout of the journey: sticky mini-stage flow by default */
 .idea-grid{display:flex;flex-direction:column;gap:20px}
 .ideacol{order:1;min-width:0}
-.stagecol{order:2;min-width:0;position:sticky;top:60px;z-index:6;margin-top:34px;background:linear-gradient(160deg,rgba(31,14,76,.98),rgba(24,9,62,.99));border-radius:26px;padding:10px 10px 4px;border:1px solid rgba(255,255,255,.08)}
-[data-theme=light] .stagecol{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(252,250,255,.98));border-color:rgba(124,58,237,.16)}
+.stagecol{order:2;min-width:0;position:sticky;top:84px;z-index:6;margin-top:34px;background:linear-gradient(160deg,rgba(31,14,76,1),rgba(24,9,62,1));border-radius:26px;padding:10px 10px 4px;border:1px solid rgba(255,255,255,.08)}
+[data-theme=light] .stagecol{background:linear-gradient(160deg,rgba(255,255,255,1),rgba(252,250,255,1));border-color:rgba(124,58,237,.16)}
 .stagecol .stage{box-shadow:none;border-color:rgba(255,255,255,.14);background:transparent}
 [data-theme=light] .stagecol .stage{border-color:rgba(124,58,237,.18)}
 .idea-grid .steps{order:3;margin-top:34px}
 .lane-l{font-size:11px}
-.steps li{min-height:36svh;align-content:center}
+.steps li{min-height:24svh;align-content:center}
 .stage{aspect-ratio:1.7;max-height:32svh;--u:.55;padding:5% 6%;border-radius:22px}
 .stage .dot{transition:transform 1.1s var(--ease)}
 /* pinned 400vh journey only when wide AND tall enough */
 @media(min-width:900px) and (min-height:700px){
 .idea{height:400vh;padding:0}
-.idea .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.idea .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:90px;box-sizing:border-box}
 .idea .sticky .wrap{width:100%}
 .idea-grid{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"say stage" "steps stage";gap:clamp(28px,3.5vw,56px);align-items:center}
 .ideacol{grid-area:say}
@@ -813,6 +813,9 @@ section.contact{padding-top:clamp(110px,15vh,190px);padding-bottom:clamp(110px,1
 @media(max-width:899px){
 .stage[data-step="2"] .dot{animation:runm 1.7s ease-in-out infinite alternate;animation-delay:calc(var(--c)*.18s)}
 }
+
+/* anchor jumps land below the fixed nav */
+section[id]{scroll-margin-top:84px}
 </style></head><body><nav class="nav onhero" id="nav" aria-label="Main">
 <div class="wrap">
 <a class="brand" href="#top"><span class="orb"></span><span data-ar="يوسف علي">Youssef Ali</span></a>
