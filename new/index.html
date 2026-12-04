@@ -673,7 +673,7 @@ html[lang=ar] .a9-tl .when{letter-spacing:0;font-size:14px}
 .hero9{padding-top:96px;min-height:0}
 .h9-demo{order:2}
 .md-stage{height:230px}
-.md-narrow .md-chip{font-size:12.5px;padding:6px 8px;letter-spacing:0}
+.md-narrow .md-chip{font-size:12.5px;padding:6px 5px;letter-spacing:0}
 .demo9{grid-template-columns:1fr}
 .wcols{grid-template-columns:1fr}
 .vl9{grid-template-columns:1fr}
@@ -989,6 +989,7 @@ html{scroll-behavior:auto}
 <div class="md-line"><i class="md-fill"></i><i class="md-dot"></i></div>
 <div class="md-log"><span class="md-row r1"></span><span class="md-row r2"></span><span class="md-row r3"></span></div>
 </div>
+<script>(function(){var st=document.querySelector(".md-stage");if(!st)return;if(document.documentElement.clientWidth>=600)return;st.classList.add("md-narrow");[].slice.call(st.querySelectorAll(".md-chip")).forEach(function(c){var ar=document.documentElement.lang==="ar";var sh=ar?c.getAttribute("data-short-ar"):c.getAttribute("data-short");if(sh){if(!c.hasAttribute("data-full"))c.setAttribute("data-full",c.textContent);c.textContent=sh}});})();</script>
 <p class="md-cap" data-ar="شغل متناثر، خط واحد شغال.">Scattered jobs, one running line.</p>
 </div>
 </div>
@@ -1232,8 +1233,8 @@ function mdStaticPlace(){
   var sr=mdStage.getBoundingClientRect(),lineW=sr.width,lineY=sr.height*0.56,rtl=isAr();
   var ws=chips.map(function(c){return c.offsetWidth}),tot=0;
   ws.forEach(function(w){tot+=w});
-  var spanL=sr.left+lineW*0.02,spanR=sr.right-lineW*0.02,avail=spanR-spanL;
-  var gap=Math.max(0,(avail-tot)/(ws.length-1)),cur=spanL,cent=[];
+  var spanL=sr.left+lineW*0.012,spanR=sr.right-lineW*0.012,avail=spanR-spanL;
+  var gap=Math.max(2,(avail-tot)/(ws.length-1)),cur=spanL,cent=[];
   for(var i=0;i<ws.length;i++){cent.push(cur+ws[i]/2);cur+=ws[i]+gap}
   if(rtl)cent=cent.map(function(x){return spanL+spanR-x});
   chips.forEach(function(c,i){var r=c.getBoundingClientRect();
@@ -1272,7 +1273,7 @@ function mdReset(){
  if(fill){fill.style.transform="scaleX(0)";fill.style.transformOrigin=isAr()?"right":"left"}
  if(dot)dot.style.transform=isAr()?"translate(50%,-50%)":"translate(-50%,-50%)";
  rows.forEach(function(r){r.style.opacity="0"});
- mdStage.classList.remove("md-dots");
+ mdStage.classList.remove("md-dots");mdNarrowInit();
 }
 function mdPlay(){
  if(!mdStage)return;
@@ -1291,8 +1292,8 @@ function mdPlay(){
  if(narrow){
    var ws=rects2.map(function(r){return r.width}), tot=0;
    for(var wi=0;wi<ws.length;wi++)tot+=ws[wi];
-   var spanL=sr.left+lineW*0.02, spanR=sr.right-lineW*0.02, avail=spanR-spanL;
-   var gap=Math.max(0,(avail-tot)/(ws.length-1));
+   var spanL=sr.left+lineW*0.012, spanR=sr.right-lineW*0.012, avail=spanR-spanL;
+   var gap=Math.max(2,(avail-tot)/(ws.length-1));
    var cur=spanL;
    for(var ci=0;ci<ws.length;ci++){narrowCenter.push(cur+ws[ci]/2);cur+=ws[ci]+gap}
    if(rtl)narrowCenter=narrowCenter.map(function(x){return spanL+spanR-x});
@@ -1344,6 +1345,7 @@ new MutationObserver(function(){
  setTimeout(function(){mdPlay()},240);
 }).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
  mdNarrowInit();addEventListener("resize",mdNarrowInit,{passive:true});
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){mdNarrowInit();if(typeof mdOn!=="undefined"&&mdOn){mdPlay()}})}
  if(RM){mdStatic()}
  else{
   var mdOn=false;
