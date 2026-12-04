@@ -673,6 +673,7 @@ html[lang=ar] .a9-tl .when{letter-spacing:0;font-size:14px}
 .hero9{padding-top:96px;min-height:0}
 .h9-demo{order:2}
 .md-stage{height:230px}
+.md-narrow .md-chip{font-size:12.5px;padding:6px 8px;letter-spacing:0}
 .demo9{grid-template-columns:1fr}
 .wcols{grid-template-columns:1fr}
 .vl9{grid-template-columns:1fr}
@@ -959,11 +960,11 @@ html{scroll-behavior:auto}
 </div>
 <div class="h9-demo" id="minidemo" aria-label="Illustration: scattered jobs become one running line">
 <div class="md-stage">
-<span class="md-chip mdc1" data-ar="رسالة عميل">customer message</span>
-<span class="md-chip mdc2" data-ar="طلب جديد">new order</span>
-<span class="md-chip mdc3" data-ar="تعديل">a change</span>
-<span class="md-chip mdc4" data-ar="استفسار">a question</span>
-<span class="md-chip mdc5" data-ar="إلغاء">a cancellation</span>
+<span class="md-chip mdc1" data-ar="رسالة عميل" data-short="message" data-short-ar="رسالة">customer message</span>
+<span class="md-chip mdc2" data-ar="طلب جديد" data-short="order" data-short-ar="طلب">new order</span>
+<span class="md-chip mdc3" data-ar="تعديل" data-short="change" data-short-ar="تعديل">a change</span>
+<span class="md-chip mdc4" data-ar="استفسار" data-short="question" data-short-ar="سؤال">a question</span>
+<span class="md-chip mdc5" data-ar="إلغاء" data-short="cancel" data-short-ar="إلغاء">a cancellation</span>
 <div class="md-line"><i class="md-fill"></i><i class="md-dot"></i></div>
 <div class="md-log"><span class="md-row r1"></span><span class="md-row r2"></span><span class="md-row r3"></span></div>
 </div>
@@ -1204,7 +1205,9 @@ function mdCancel(){mdAnims.forEach(function(a){try{a.cancel()}catch(e){}});mdAn
 function mdA(el,kf,opts){var a=el.animate(kf,opts);mdAnims.push(a);return a}
 function mdStatic(){if(!mdStage)return;mdStage.classList.add("md-static");$$(".md-chip",mdStage).forEach(function(c){c.style.opacity="1";c.style.transform="none"})}
 function mdReset(){
- var chips=$$(".md-chip",mdStage),fill=$(".md-fill",mdStage),dot=$(".md-dot",mdStage),rows=$$(".md-row",mdStage);
+ var chips=$$(".md-chip",mdStage)
+ chips.forEach(function(c){if(c.hasAttribute("data-full")){c.removeAttribute("data-full");c.textContent=isAr()?(c.getAttribute("data-ar")||""):(c.getAttribute("data-en")||"")}})
+ if(mdStage)mdStage.classList.remove("md-narrow"),fill=$(".md-fill",mdStage),dot=$(".md-dot",mdStage),rows=$$(".md-row",mdStage);
  chips.forEach(function(c){c.style.opacity="1";c.style.transform="none"});
  if(fill){fill.style.transform="scaleX(0)";fill.style.transformOrigin=isAr()?"right":"left"}
  if(dot)dot.style.transform=isAr()?"translate(50%,-50%)":"translate(-50%,-50%)";
@@ -1220,20 +1223,34 @@ function mdPlay(){
  var chips=$$(".md-chip",mdStage),fill=$(".md-fill",mdStage),dot=$(".md-dot",mdStage),rows=$$(".md-row",mdStage);
  var lineY=sr.height*0.56, lineW=sr.width;
  var rects=chips.map(function(c){return c.getBoundingClientRect()});
+ var narrow=sr.width<600;
+ if(narrow)chips.forEach(function(c){var sh=isAr()?c.getAttribute("data-short-ar"):c.getAttribute("data-short");if(sh){c.setAttribute("data-full",c.textContent);c.textContent=sh}});
+ if(narrow){mdStage.classList.add("md-narrow")}
+ var rects2=narrow?chips.map(function(c){return c.getBoundingClientRect()}):rects;
+ var narrowCenter=[];
+ if(narrow){
+   var ws=rects2.map(function(r){return r.width}), tot=0;
+   for(var wi=0;wi<ws.length;wi++)tot+=ws[wi];
+   var spanL=sr.left+lineW*0.02, spanR=sr.right-lineW*0.02, avail=spanR-spanL;
+   var gap=Math.max(4,(avail-tot)/(ws.length-1));
+   var cur=spanL;
+   for(var ci=0;ci<ws.length;ci++){narrowCenter.push(cur+ws[ci]/2);cur+=ws[ci]+gap}
+   if(rtl)narrowCenter=narrowCenter.map(function(x){return spanL+spanR-x});
+ }
  var gather=chips.map(function(c,i){
-   var frac=0.06+i*0.17, r=rects[i];
+   var frac=0.06+i*0.17, r=rects2[i];
    var edgeX=rtl? sr.right-frac*lineW : sr.left+frac*lineW;
-   var tx=edgeX-(r.left+r.width/2)+(rtl?-1:1)*(r.width*0.25);
+   var tx=(narrow?narrowCenter[i]:edgeX)-(r.left+r.width/2)+(narrow?0:(rtl?-1:1)*(r.width*0.25));
    var ty=(sr.top+lineY)-(r.top+r.height/2);
-   return {x:tx,y:ty,g:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale(.5)",g2:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale(.56)"};
+   var sc=narrow?"1":".5", sc2=narrow?"1.12":".56";
+   return {x:tx,y:ty,g:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale("+sc+")",g2:"translate("+tx.toFixed(1)+"px,"+ty.toFixed(1)+"px) scale("+sc2+")"};
  });
  var first=mdFirst; mdFirst=false;
  /* arrival (skipped on first paint: pile must be the first frame) */
  if(!first){chips.forEach(function(c,i){mdA(c,[{transform:"translateY(-14px)",opacity:0},{transform:"none",opacity:1}],{duration:500*k,delay:i*70*k,easing:ES,fill:"backwards"})})}
  /* gather */
  var G=1680*k;
- var mdMob=sr.width<600;
- if(!mdMob)chips.forEach(function(c,i){mdA(c,[{transform:"none"},{transform:gather[i].g}],{duration:650*k,delay:G+i*80*k,easing:ES,fill:"forwards"})});
+ chips.forEach(function(c,i){mdA(c,[{transform:"none"},{transform:gather[i].g}],{duration:650*k,delay:G+i*80*k,easing:ES,fill:"forwards"})});
  mdAnims.push({cancel:function(){}});
  if(fill)mdA(fill,[{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:500*k,delay:G,easing:EIO,fill:"forwards"});
  /* run */
@@ -1242,14 +1259,14 @@ function mdPlay(){
   var to="translate("+((rtl?-1:1)*lineW).toFixed(1)+"px,-50%) scale(1)";
   var mid="translate("+((rtl?-1:1)*lineW*0.5).toFixed(1)+"px,-50%) scale(1.5)";
   mdA(dot,[{transform:from},{transform:mid,offset:.5},{transform:to}],{duration:RUN,delay:R,easing:EIO,fill:"forwards"})}
- if(!mdMob)chips.forEach(function(c,i){var frac=0.06+i*0.17;var pt=R+RUN*frac;
+ chips.forEach(function(c,i){var frac=0.06+i*0.17;var pt=R+RUN*frac;
   mdA(c,[{transform:gather[i].g,opacity:.6},{transform:gather[i].g2,opacity:1,offset:.5},{transform:gather[i].g,opacity:1}],{duration:220,delay:pt,easing:EO,fill:"forwards"})});
  /* log payoff */
  var L=3430*k;
  rows.forEach(function(r,i){mdA(r,[{transform:"translateY(10px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:300,delay:L+i*120,easing:EO,fill:"forwards"})});
  /* return */
  var B=4230*k;
- if(!mdMob)chips.forEach(function(c,i){mdA(c,[{transform:gather[i].g},{transform:"none"}],{duration:600*k,delay:B+(chips.length-1-i)*60*k,easing:EO,fill:"forwards"})});
+ chips.forEach(function(c,i){mdA(c,[{transform:gather[i].g},{transform:"none"}],{duration:600*k,delay:B+(chips.length-1-i)*60*k,easing:EO,fill:"forwards"})});
  if(fill){setTimeout(function(){fill.style.transformOrigin=isAr()?"left":"right"},B);
   mdA(fill,[{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:400*k,delay:B,easing:EIO,fill:"forwards"})}
  rows.forEach(function(r,i){mdA(r,[{opacity:1},{opacity:0}],{duration:300,delay:B+200,easing:EO,fill:"forwards"})});
@@ -1257,6 +1274,7 @@ function mdPlay(){
  if(sk){mdAnims.forEach(function(a){try{a.currentTime=+sk[1];a.pause()}catch(e){}});}
 }
 if(mdStage){
+ new MutationObserver(function(){if(!mdStage.classList.contains("md-narrow"))return;$$(".md-chip",mdStage).forEach(function(c){var sh=isAr()?c.getAttribute("data-short-ar"):c.getAttribute("data-short");if(sh)c.textContent=sh});setTimeout(function(){mdPlay()},240)}).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir"]});
  if(RM){mdStatic()}
  else{
   var mdOn=false;
